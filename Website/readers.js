@@ -82,18 +82,10 @@
       const{r,a,b,predictions}=evidence(d),sampleLabel=C.CASES[ctx.state().sample];
       const banksData=pairedForecastRows(predictions,'banks'),reData=pairedForecastRows(predictions,'real_estate');
       return`<aside class="reader-evidence-aside" aria-label="Linked announcement evidence chain">
-        <div class="aside-section">
-          <h3 class="aside-heading">1. Policy rate decision</h3>
-          <div class="aside-kv-grid">
-            <div><small>Before · implied</small><strong class="numeric">${rate(r?.before)}</strong></div>
-            <div><small>After${r?.conditional?' · conditional':''}</small><strong class="numeric">${rate(r?.after)}</strong></div>
-            <div><small>Observed change</small><strong class="numeric">${C.numeric(r?.bps)?signed(r.bps,0)+' bps':'—'}</strong></div>
-          </div>
-        </div>
         ${predecisionBlock(d)}
         <div class="aside-section">
           <div class="aside-section-head">
-            <h3 class="aside-heading">2. Market closes &amp; returns</h3>
+            <h3 class="aside-heading">1. Market closes &amp; returns</h3>
             <button type="button" class="text-button tiny-link" data-action="inspector-tab" data-doc="${esc(d.id)}" data-tab="market">Full inputs →</button>
           </div>
           ${d.inAnalysis&&a&&b?`<p class="tiny-note" style="margin:0 0 8px">Preceding (${date(a.preceding_session_date)}) → First session (${date(a.first_session_date)})</p>
@@ -104,7 +96,7 @@
         </div>
         <div class="aside-section">
           <div class="aside-section-head">
-            <h3 class="aside-heading">3. Saved forecasts (${esc(sampleLabel)})</h3>
+            <h3 class="aside-heading">2. Saved forecasts (${esc(sampleLabel)})</h3>
             <button type="button" class="text-button tiny-link" data-action="inspector-tab" data-doc="${esc(d.id)}" data-tab="forecasts">All 20 rows →</button>
           </div>
           ${predictions.length?['banks','real_estate'].map(sec=>{

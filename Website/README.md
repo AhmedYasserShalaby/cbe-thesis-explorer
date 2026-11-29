@@ -9,26 +9,28 @@ The ZIP contains the notebook and Python package.
 
 ## Six workspaces
 
-- **Overview** answers the study question, compares the benchmarks across both
-  sectors and saved evaluations, and offers direct access to the worked example.
-- **Walkthrough** introduces the full study in nine steps, including a worked
-  return-window example and comparisons with the saved benchmarks. Use the
-  step picker, arrow keys, or keys 1–9.
+- **Overview** answers the study question, compares the saved Banks and Real Estate
+  benchmarks across both evaluations, and links directly into the forecast and evidence views.
+- **Walkthrough** (private route `#walkthrough`) introduces the study in six steps,
+  including a worked return-window example and comparisons with the saved benchmarks.
+  Use the step picker, arrow keys, or keys 1–6.
 - **Central bank statements** searches dates and wording. Open a result to read
   the statement, compare wording, view the original PDF, or check available
   pre-meeting poll and FX sources. **Announcement records** and **Rate history**
   show sortable records and signed actions.
-- **Stock market returns** covers index prices, daily returns, and first-session outcomes.
-  **Policy and market timeline** links deposit rates and prices to a meeting.
+- **Stock market returns** covers index prices, daily returns, first-session outcomes,
+  and **Table 4.8** market-factor & policy-action diagnostics. **Policy and market timeline**
+  links deposit rates and prices to a meeting.
 - **Forecast results** opens on the saved 119-meeting evaluation and also offers
-  the 36-meeting modern evaluation. **Model scores**, **With vs. without text**,
-  and **By meeting** show scores, paired differences and individual predictions.
-  **LLMs & RAG** compares tuned numerical models, baseline Word2Vec, retrieval,
-  local LLMs, and GPT-6 Luna. **Filtered meetings**
-  applies the current date and policy filters.
+  the 36-meeting modern evaluation. **Model scores**, **Tuned, LLMs & audit**
+  (tuned numeric models, Word2Vec, retrieval, local LLMs, GPT-6 Luna v1/v2,
+  policy positive controls, 5-pillar audit, and **Table 6.1**), **With vs. without text**
+  (with Diebold–Mariano & Wilcoxon p-values), and **By meeting** cover the full benchmark.
+  **Filtered meetings** applies the current date and policy filters.
 - **Data & methods** shows how the matched meetings fed the two overlapping
-  evaluations. It includes filtered coverage, seven notebook tables, definitions,
-  the 17 December 2026 prospective protocol and study files.
+  evaluations, with quick period buttons (`2020–2026`, `2007–2026`, `All PDFs`),
+  seven notebook tables, definitions, the 17 December 2026 prospective protocol,
+  and study files. Use **Menu → Light / Dark theme** to switch display themes.
 
 ## Search and view links
 
