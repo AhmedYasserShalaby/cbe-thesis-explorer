@@ -1,39 +1,33 @@
 # CBE Thesis Explorer design
 
-The full-width shell uses document scroll and a top-left Menu button. The drawer
-holds all six workspaces plus Search Explorer, View link and Study files. The
-bundled Inter font carries headings and interface text. Interface color is warm
-white on charcoal, with chart colors reserved for data.
+The Explorer follows a quiet, product-page style: white canvas, light grey
+tiles, one blue accent and the system font (San Francisco on Apple devices,
+Inter or Segoe elsewhere). Dark appearance uses a black canvas with graphite
+tiles. The choice is stored per browser.
 
-Research cards, controls, chart legends, and dialogs share responsive insets.
-On phones, the workspace tabs use equal-width columns and source buttons stay
-beside their headings. Table descriptions align to the start and counts align
-to the end. Chart and Data keep the same toolbar position. The statement
-reader and archive start at the same height on desktop, and the Walkthrough
-navigation aligns to the slide text.
+A thin frosted bar sits at the top of every page with the wordmark, the six
+sections, Search, appearance and Menu. On phones the section links move into
+the Menu sheet. Menu also holds Copy link to this view and Study files.
 
-The Overview puts the research question and the sixteen paired comparisons on
-one charcoal surface with fine static grain. A single divider separates the
-headline from the comparison count. Labels and a patterned fill identify where
-text lowered average error. Both benchmark plots use the same zero-based MAE
-scale across evaluations. **Exact values and model names** shows all four
-sector/evaluation rows. The March example shortcut on phones opens the
-announcement step.
+The Overview is one centered column: the research question, a one-line
+answer, three numbers (155 meetings, 95.5% stance accuracy, 0 of 16
+significant text gains), the forecast comparison and four section tiles. The
+forecast comparison is the one interactive focal point. Its segmented control
+switches between Full history and Modern indices.
 
-Page and tab changes use a brief opacity transition. Filters update the
-selection and URL before refreshing research content and redrawing charts.
-The system's reduced-motion setting disables transitions.
-On phones, filters and utility dialogs open as bottom sheets. The Walkthrough
-shows one centered slide with a consistent heading position. Desktop steps
-sit above the slide and Previous and Next sit below it. Phones have a compact
-step picker with previous and next buttons. Details opens exact values,
-research explanations and source links from the current slide.
+Inner pages open with a large title and a one-sentence description. Panels are
+borderless grey tiles with 22px corners. Tabs and toggles are pill-shaped
+segmented controls. Status labels (hike, cut, hold, in analysis) are soft
+tinted pills in sentence case. Numbers use tabular figures in the system font;
+only code uses a monospace face. Charts are flat: no gradients, light grid
+lines, and pill labels without outlines. Banks use blue, Real Estate orange.
+
+Motion stays short and only animates opacity and transform. The system's
+reduced-motion setting disables transitions.
 
 Wording comparison has Full text, Changes only and Side by side modes.
 Changed paragraphs retain their surrounding wording. Both document dates link
-to their original PDFs. The desktop side-by-side panes can scroll together.
-Phones use the dialog's single scroll surface. The wording navigator stays
-at the bottom and the shared view fragment retains the dates and mode.
+to their original PDFs.
 
 ## References for this preview
 

@@ -4,30 +4,30 @@
   'use strict';
   const palettes={
     light:{
-      canvas:'#EFECE4',surface:'#FFFEFA',raised:'#FFFEFA',text:'#1C1B18',muted:'#57544E',
-      grid:'rgba(28,27,24,0.09)',axisLine:'rgba(28,27,24,0.16)',border:'#D6D2C8',
-      tooltipBg:'rgba(255,254,250,0.94)',tooltipBorder:'rgba(28,27,24,0.14)',
-      barTrack:'rgba(28,27,24,0.04)',pointerBand:'rgba(28,27,24,0.04)',
-      mono:'ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace',
-      banks:'#0284C7',real_estate:'#0D9488',egx30:'#64748B',
-      numerical:'#52525B',text_added:'#0284C7',
-      reference:'#059669',zero_ref:'#059669',mean_ref:'#64748B',
-      accent:'#18181B',docs_total:'#18181B',
-      hike:'#DC2626',cut:'#0284C7',hold:'#475569',
-      danger:'#DC2626',warning:'#64748B'
+      canvas:'#FFFFFF',surface:'#FFFFFF',raised:'#F5F5F7',text:'#1D1D1F',muted:'#6E6E73',
+      grid:'rgba(0,0,0,0.06)',axisLine:'rgba(0,0,0,0.14)',border:'#D2D2D7',
+      tooltipBg:'rgba(255,255,255,0.96)',tooltipBorder:'rgba(0,0,0,0.08)',
+      barTrack:'rgba(0,0,0,0.035)',pointerBand:'rgba(0,0,0,0.035)',
+      mono:'-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif',
+      banks:'#0066CC',real_estate:'#A64B00',egx30:'#86868B',
+      numerical:'#86868B',text_added:'#0066CC',
+      reference:'#1D1D1F',zero_ref:'#1D1D1F',mean_ref:'#86868B',
+      accent:'#0071E3',docs_total:'#1D1D1F',
+      hike:'#D70015',cut:'#0066CC',hold:'#86868B',
+      danger:'#D70015',warning:'#86868B'
     },
     dark:{
-      canvas:'#060608',surface:'#121215',raised:'#18181B',text:'#F4F4F5',muted:'#A1A1AA',
-      grid:'rgba(255,255,255,0.065)',axisLine:'rgba(255,255,255,0.10)',border:'#27272A',
-      tooltipBg:'rgba(14,14,18,0.88)',tooltipBorder:'rgba(255,255,255,0.11)',
-      barTrack:'rgba(255,255,255,0.028)',pointerBand:'rgba(255,255,255,0.032)',
-      mono:'ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace',
-      banks:'#38BDF8',real_estate:'#2DD4BF',egx30:'#94A3B8',
-      numerical:'#A1A1AA',text_added:'#38BDF8',
-      reference:'#34D399',zero_ref:'#34D399',mean_ref:'#94A3B8',
-      accent:'#E4E4E7',docs_total:'#E4E4E7',
-      hike:'#F87171',cut:'#38BDF8',hold:'#64748B',
-      danger:'#F87171',warning:'#94A3B8'
+      canvas:'#000000',surface:'#1C1C1E',raised:'#2C2C2E',text:'#F5F5F7',muted:'#A1A1A6',
+      grid:'rgba(255,255,255,0.07)',axisLine:'rgba(255,255,255,0.14)',border:'#38383A',
+      tooltipBg:'rgba(28,28,30,0.96)',tooltipBorder:'rgba(255,255,255,0.1)',
+      barTrack:'rgba(255,255,255,0.04)',pointerBand:'rgba(255,255,255,0.04)',
+      mono:'-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif',
+      banks:'#2997FF',real_estate:'#FF9F0A',egx30:'#8E8E93',
+      numerical:'#8E8E93',text_added:'#2997FF',
+      reference:'#F5F5F7',zero_ref:'#F5F5F7',mean_ref:'#8E8E93',
+      accent:'#2997FF',docs_total:'#F5F5F7',
+      hike:'#FF6961',cut:'#2997FF',hold:'#8E8E93',
+      danger:'#FF6961',warning:'#8E8E93'
     }
   };
   palettes.navy=palettes.dark;
@@ -37,14 +37,14 @@
   const sgn=(v,n=3)=>v==null||!Number.isFinite(+v)?'—':(+v>0?'+':'')+fmt(v,n);
   const day=v=>new Date(v).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const ts=s=>Date.parse(s+'T12:00:00Z');
-  const linearFill=(hex,topAlpha='24',bottomAlpha='00')=>({type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:hex+topAlpha},{offset:1,color:hex+bottomAlpha}]});
-  const horizGrad=(hex,startAlpha='8C',endAlpha='F5')=>({type:'linear',x:0,y:0,x2:1,y2:0,colorStops:[{offset:0,color:hex+startAlpha},{offset:1,color:hex+endAlpha}]});
-  const barGrad=(hex,topAlpha='F2',bottomAlpha='A8')=>({type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:hex+topAlpha},{offset:1,color:hex+bottomAlpha}]});
+  const linearFill=(hex,topAlpha='14',bottomAlpha='00')=>({type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:hex+topAlpha},{offset:1,color:hex+bottomAlpha}]});
+  const horizGrad=hex=>hex;
+  const barGrad=hex=>hex;
   const pillLabel=(p,accentColor,extra={})=>({
-    backgroundColor:p.surface,
-    borderColor:accentColor&&accentColor.startsWith('#')?accentColor+'66':(accentColor||p.border),
-    borderWidth:1,
-    borderRadius:6,
+    backgroundColor:p.raised,
+    borderColor:'transparent',
+    borderWidth:0,
+    borderRadius:980,
     padding:[3,7],
     ...extra
   });
@@ -63,7 +63,7 @@
     return{
       animation:false,
       useUTC:true,
-      textStyle:{fontFamily:'Inter, sans-serif',fontSize:12,color:p.text},
+      textStyle:{fontFamily:'-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif',fontSize:12,color:p.text},
       backgroundColor:'transparent',
       aria:{enabled:true},
       tooltip:{
@@ -72,7 +72,7 @@
         backgroundColor:p.tooltipBg||p.surface,
         borderColor:p.tooltipBorder||p.border,
         borderWidth:1,
-        textStyle:{color:p.text,fontFamily:'Inter, sans-serif',fontSize:12},
+        textStyle:{color:p.text,fontFamily:'-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif',fontSize:12},
         axisPointer:{
           type:'line',
           lineStyle:{color:p.muted,width:1,type:[3,3],opacity:0.55},

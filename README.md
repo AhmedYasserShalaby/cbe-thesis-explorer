@@ -6,10 +6,10 @@ Static research workstation for the study of Central Bank of Egypt (CBE) communi
 
 ## Study Downloads (4 Files)
 
-- `Thesis_Ahmed_Yasser.pdf`: Full 69-page thesis report (complete study, Table 4.8 diagnostics, Table 6.1 European comparison, extended models, and 5-pillar pipeline audit)
+- `Thesis_Ahmed_Yasser.pdf`: Full 82-page thesis report (complete study, Table 4.8 diagnostics, Table 6.1 European comparison, extended models, and 5-pillar pipeline audit)
 - `Thesis_Presentation.pdf`: 8-slide presentation summary
 - `Thesis_Data.xlsx`: Master 6-tab dataset workbook (`Events`, `Returns`, `Statements`, `Prices`, `Results`, `Predictions`)
-- `Replication_Code.zip`: 11-module `thesis_kit` Python package, tests, and executed notebook. Extract it beside `Thesis_Data.xlsx` to reproduce the saved forecast checks.
+- `Replication_Code.zip`: 12-module `thesis_kit` Python package, tests, and executed notebook. Extract it beside `Thesis_Data.xlsx` to reproduce the saved forecast checks.
 
 Original CBE press-release PDFs (`Website/documents/`) open inline inside the Statement Reader.
 
