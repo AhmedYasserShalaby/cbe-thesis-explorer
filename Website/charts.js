@@ -4,30 +4,30 @@
   'use strict';
   const palettes={
     light:{
-      canvas:'#FFFFFF',surface:'#FFFFFF',raised:'#F5F5F7',text:'#1D1D1F',muted:'#6E6E73',
-      grid:'rgba(0,0,0,0.06)',axisLine:'rgba(0,0,0,0.14)',border:'#D2D2D7',
-      tooltipBg:'rgba(255,255,255,0.96)',tooltipBorder:'rgba(0,0,0,0.08)',
-      barTrack:'rgba(0,0,0,0.035)',pointerBand:'rgba(0,0,0,0.035)',
-      mono:'-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif',
-      banks:'#0066CC',real_estate:'#A64B00',egx30:'#86868B',
-      numerical:'#86868B',text_added:'#0066CC',
-      reference:'#1D1D1F',zero_ref:'#1D1D1F',mean_ref:'#86868B',
-      accent:'#0071E3',docs_total:'#1D1D1F',
-      hike:'#D70015',cut:'#0066CC',hold:'#86868B',
-      danger:'#D70015',warning:'#86868B'
+      canvas:'#F7F5F0',surface:'#FFFFFF',raised:'#EFECE4',text:'#16181D',muted:'#5C6068',
+      grid:'rgba(22,24,29,0.08)',axisLine:'rgba(22,24,29,0.2)',border:'#D9D4C8',
+      tooltipBg:'#FFFFFF',tooltipBorder:'#D9D4C8',
+      barTrack:'rgba(22,24,29,0.04)',pointerBand:'rgba(22,24,29,0.04)',
+      mono:'IBM Plex Sans,ui-sans-serif,system-ui,-apple-system,Helvetica,Arial,sans-serif',
+      banks:'#3B5FC4',real_estate:'#C27A12',egx30:'#8A8F98',
+      numerical:'#8A8F98',text_added:'#16181D',
+      reference:'#16181D',zero_ref:'#16181D',mean_ref:'#8A8F98',
+      accent:'#16181D',docs_total:'#16181D',
+      hike:'#C2304F',cut:'#0E9A82',hold:'#8A8F98',
+      danger:'#C2304F',warning:'#8A8F98'
     },
     dark:{
-      canvas:'#000000',surface:'#1C1C1E',raised:'#2C2C2E',text:'#F5F5F7',muted:'#A1A1A6',
-      grid:'rgba(255,255,255,0.07)',axisLine:'rgba(255,255,255,0.14)',border:'#38383A',
-      tooltipBg:'rgba(28,28,30,0.96)',tooltipBorder:'rgba(255,255,255,0.1)',
-      barTrack:'rgba(255,255,255,0.04)',pointerBand:'rgba(255,255,255,0.04)',
-      mono:'-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif',
-      banks:'#2997FF',real_estate:'#FF9F0A',egx30:'#8E8E93',
-      numerical:'#8E8E93',text_added:'#2997FF',
-      reference:'#F5F5F7',zero_ref:'#F5F5F7',mean_ref:'#8E8E93',
-      accent:'#2997FF',docs_total:'#F5F5F7',
-      hike:'#FF6961',cut:'#2997FF',hold:'#8E8E93',
-      danger:'#FF6961',warning:'#8E8E93'
+      canvas:'#111317',surface:'#181B20',raised:'#1F2228',text:'#ECEAE4',muted:'#9A9EA6',
+      grid:'rgba(236,234,228,0.08)',axisLine:'rgba(236,234,228,0.18)',border:'#2A2D34',
+      tooltipBg:'#181B20',tooltipBorder:'#2A2D34',
+      barTrack:'rgba(236,234,228,0.045)',pointerBand:'rgba(236,234,228,0.045)',
+      mono:'IBM Plex Sans,ui-sans-serif,system-ui,-apple-system,Helvetica,Arial,sans-serif',
+      banks:'#4C7DD9',real_estate:'#CE8B32',egx30:'#8A8F98',
+      numerical:'#8A8F98',text_added:'#ECEAE4',
+      reference:'#ECEAE4',zero_ref:'#ECEAE4',mean_ref:'#8A8F98',
+      accent:'#ECEAE4',docs_total:'#ECEAE4',
+      hike:'#CA4459',cut:'#00AFAF',hold:'#8A8F98',
+      danger:'#CA4459',warning:'#8A8F98'
     }
   };
   palettes.navy=palettes.dark;
@@ -159,14 +159,14 @@
         moveHandleSize:0,
         dataBackground:{lineStyle:{color:p.muted,opacity:0.32,width:1},areaStyle:{color:p.muted,opacity:0.08}},
         selectedDataBackground:{lineStyle:{color:sc,width:1.25,opacity:0.85},areaStyle:{color:sc+'24'}}
-      },
-      {type:'inside',xAxisIndex:axes,filterMode:'none',zoomOnMouseWheel:'ctrl',moveOnMouseMove:false,moveOnMouseWheel:false}
+      }
+      // No 'inside' zoom: ECharts calls preventDefault on every wheel event, which traps page scrolling.
     ];
   }
   function marketLines(series,p,index=0){
     const symbols={banks:'circle',real_estate:'diamond',egx30:'rect'};
     const widths={banks:2,real_estate:1.85,egx30:1.5};
-    const types={banks:'solid',real_estate:[6,4],egx30:[2,3]};
+    const types={banks:'solid',real_estate:'solid',egx30:'solid'};
     const single=series.length===1;
     return series.map((s,idx)=>({
       id:'market-'+s.instrument,

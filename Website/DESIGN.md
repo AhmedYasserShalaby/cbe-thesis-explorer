@@ -1,29 +1,28 @@
 # CBE Thesis Explorer design
 
-The Explorer follows a quiet, product-page style: white canvas, light grey
-tiles, one blue accent and the system font (San Francisco on Apple devices,
-Inter or Segoe elsewhere). Dark appearance uses a black canvas with graphite
-tiles. The choice is stored per browser.
+The Explorer uses a "working paper" art direction (13 Dec 2026, issue #13; plan
+in `00_admin/explorer_design_research_2026-12-13/PLAN.md`). The default
+appearance is paper (#F7F5F0) with ink type (#16181D); dark graphite (#111317)
+is an option stored per browser. The interface is ink and paper. Color only
+marks data: Banks #3B5FC4, Real Estate #C27A12, EGX30 and benchmarks gray,
+hikes #C2304F with an up triangle and cuts #0E9A82 with a down triangle. The
+four data colors pass the dataviz palette validator on all pairs in both modes.
+Text never takes a series color.
 
-A thin frosted bar sits at the top of every page with the wordmark, the six
-sections, Search, appearance and Menu. On phones the section links move into
-the Menu sheet. Menu also holds Copy link to this view and Study files.
+Type: Source Serif 4 for page titles and the question, IBM Plex Sans for reading
+text, controls, tables and charts, IBM Plex Mono only for codes. All are bundled
+for offline use. No grain, gradients, glow, glass blur or colored shadows. One
+8px radius (6px for controls), hairline rules, no nested cards.
 
-The Overview is one centered column: the research question, a one-line
-answer, three numbers (155 meetings, 95.5% stance accuracy, 0 of 16
-significant text gains), the forecast comparison and four section tiles. The
-forecast comparison is the one interactive focal point. Its segmented control
-switches between Full history and Modern indices.
+The navigation is a solid bar with a hairline under it. Inner pages open with a
+serif title and a one-sentence description.
 
-Inner pages open with a large title and a one-sentence description. Panels are
-borderless grey tiles with 22px corners. Tabs and toggles are pill-shaped
-segmented controls. Status labels (hike, cut, hold, in analysis) are soft
-tinted pills in sentence case. Numbers use tabular figures in the system font;
-only code uses a monospace face. Charts are flat: no gradients, light grid
-lines, and pill labels without outlines. Banks use blue, Real Estate orange.
-
-Motion stays short and only animates opacity and transform. The system's
-reduced-motion setting disables transitions.
+The Overview opens on a Three.js stage (`hero3d.js`, loaded on first visit)
+that plots the deposit rate after each CBE decision as a matte ink line, with
+hikes and cuts marked. It is hidden on phones, where it crossed the buttons,
+and replaced by a flat line when WebGL 2 is unavailable. Below it, the forecast
+comparison is an open figure under one rule, with a title that states the
+finding. Reduced motion renders the stage as a still frame.
 
 Wording comparison has Full text, Changes only and Side by side modes.
 Changed paragraphs retain their surrounding wording. Both document dates link

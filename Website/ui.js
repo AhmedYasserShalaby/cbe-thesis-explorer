@@ -24,13 +24,13 @@
       outliers:g.stats.outliers?g.stats.outliers.length:0
     }:{Series:g.label,n:g.stats.n,mean:g.stats.mean,median:g.stats.median,sd:g.stats.sd,min:g.stats.min,q1:g.stats.q1,q3:g.stats.q3,max:g.stats.max});
   }
-  function statsTable(groups,caption,unit=''){
+  function statsTable(groups,caption,unit='',digits=3){
     const hasWhiskers=groups.some(g=>g.stats&&'whiskerLow' in g.stats);
     const headers=hasWhiskers
       ?['Series','n','Mean'+unit,'Median'+unit,'SD'+unit,'Min'+unit,'Low whisker (1.5×IQR)'+unit,'Q1'+unit,'Q3'+unit,'High whisker (1.5×IQR)'+unit,'Max'+unit]
       :['Series','n','Mean'+unit,'Median'+unit,'SD'+unit,'Min'+unit,'Q1'+unit,'Q3'+unit,'Max'+unit];
     const keys=hasWhiskers?['mean','median','sd','min','whiskerLow','q1','q3','whiskerHigh','max']:['mean','median','sd','min','q1','q3','max'];
-    return simpleTable(headers,groups.map(g=>[esc(g.label),fmt(g.stats.n,0),...keys.map(k=>fmt(g.stats[k],3))]),caption,true);
+    return simpleTable(headers,groups.map(g=>[esc(g.label),fmt(g.stats.n,0),...keys.map(k=>fmt(g.stats[k],digits))]),caption,true);
   }
   window.CBEUI={esc,icon,fmt,signed,pct,date,period,scope,empty,decision,status,actions,forecastLegend,simpleTable,renderTable:simpleTable,statsRows,statsTable};
 })();

@@ -9,8 +9,22 @@
     const returning=v=>C.numeric(v)?signed(v)+'%':'—';
     const docView=id=>ctx.state().inspect===id&&document.getElementById('inspector-dialog')?.open?'dialog':'inline';
 
+    // Reflow PDF line breaks for reading: join wrapped lines, keep paragraph breaks, mend split numbers and hyphens.
+    function reflow(text){
+      const lines=text.replace(/\r/g,'').split('\n').map(line=>line.trim());
+      const paragraphs=[];let current='';
+      for(const line of lines){
+        if(!line){if(current){paragraphs.push(current);current='';}continue;}
+        if(!current)current=line;
+        else if(/-$/.test(current)&&/^[a-z]/.test(line))current+=line;
+        else current+=' '+line;
+        if(/[.:;!?”"]$/.test(line)){paragraphs.push(current);current='';}
+      }
+      if(current)paragraphs.push(current);
+      return paragraphs.map(p=>p.replace(/\s+([,.;:)])/g,'$1').replace(/(\d)\. (\d)/g,'$1.$2').replace(/([a-z]) -([a-z])/g,'$1-$2').replace(/\s{2,}/g,' ')).join('\n\n');
+    }
     function textMarkup(d,q=''){
-      const raw=d.text.trim();
+      const raw=reflow(d.text.trim());
       if(!q)return esc(raw);
       const expression=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=new RegExp(expression,'gi');
       let html='',last=0,index=0;
