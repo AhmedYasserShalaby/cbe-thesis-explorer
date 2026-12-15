@@ -6,8 +6,8 @@ Static research workstation for the study of Central Bank of Egypt (CBE) communi
 
 ## Study Downloads (4 Files)
 
-- `Thesis_Ahmed_Yasser.pdf`: Full 59-page thesis (refined 13 December 2026): Word2Vec forecasting test, stronger text readers, event study and other markets
-- `Thesis_Presentation.pdf`: 16-slide defense presentation
+- `Thesis_Ahmed_Yasser.pdf`: Full 61-page thesis (15 December 2026): Word2Vec forecasting test (RQ1, RQ1.2, RQ2) and event study by decision and market condition (RQ3)
+- `Thesis_Presentation.pdf`: 23-slide plain-language predefense presentation (15 December 2026)
 - `Thesis_Data.xlsx`: Master 6-tab dataset workbook (`Events`, `Returns`, `Statements`, `Prices`, `Results`, `Predictions`)
 - `Replication_Code.zip`: 12-module `thesis_kit` Python package, tests, and executed notebook. Extract it beside `Thesis_Data.xlsx` to reproduce the saved forecast checks.
 
