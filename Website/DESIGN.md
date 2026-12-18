@@ -28,6 +28,34 @@ Motion only shows a change in the data, runs once, uses transform and opacity,
 and is off under reduced motion. Pill tabs, 14px panels and a theme switch that
 grows from the toggle (View Transitions) come from `src/refresh.css`.
 
+The Explore pages (Results, Statements, Markets, Methods) follow the same rules.
+Each opens with an "Explore · n of 4" header and a link to its Story chapter.
+Results leads with the answer (No, with four facts that count up). The other
+three pages turn their main tabs into cards that carry a live number from the
+current filters; on phones they fall back to the pill row. Each view opens with a
+question and a one-sentence answer, and the view cross-fades when the tab
+changes. New 2D visuals: index cards with sparklines (Prices), a dot plot of
+first-session returns coloured by decision (After meetings; click a dot to open
+the meeting), a strip of every scored meeting (By meeting; click to select) with
+miss bars for the four forecasts, diverging return bars in the event tables,
+year groups and decision rails in the statement list, funnel bars in the sample
+table and a four-step method timeline. Every page ends with "Continue
+exploring".
+
+A second pass adds dashboard charts after BoardUI and motion after Animate UI,
+React Bits, Bencho, Skiper UI and affectUI, all written by hand
+(`src/components/explore/Boards.tsx`, `Motion.tsx`, `src/lib/sound.ts`):
+a decision calendar on Announcement records (one cell per meeting, glyph plus
+colour, counts follow the hovered year, arrow keys and Enter open a statement);
+a monthly volatility heatmap on Daily returns (one neutral ramp, five
+equal-count classes, a table view); a ranked list of the largest first-session
+moves with a sliding sector switch; meters under the Results facts; index
+cards you can scrub; odometer digits on tab-card numbers; a gliding row
+highlight and arrow keys in the statement list; edge fades on wide tables; a
+meeting strip you can drag or step with arrow keys; a replayable walk-forward
+run on Methods; a short rise-in for opened disclosure panels; and opt-in
+interface sounds (Web Audio notes, no files, off by default) in the menu.
+
 Wording comparison has Full text, Changes only and Side by side modes.
 Changed paragraphs retain their surrounding wording. Both document dates link
 to their original PDFs.
