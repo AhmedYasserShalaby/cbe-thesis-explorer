@@ -17,12 +17,16 @@ for offline use. No grain, gradients, glow, glass blur or colored shadows. One
 The navigation is a solid bar with a hairline under it. Inner pages open with a
 serif title and a one-sentence description.
 
-The Overview opens on a Three.js stage (`hero3d.js`, loaded on first visit)
-that plots the deposit rate after each CBE decision as a matte ink line, with
-hikes and cuts marked. It is hidden on phones, where it crossed the buttons,
-and replaced by a flat line when WebGL 2 is unavailable. Below it, the forecast
-comparison is an open figure under one rule, with a title that states the
-finding. Reduced motion renders the stage as a still frame.
+The Story page (18 Dec 2026 redesign) opens on a cover: the serif question
+beside a 2D line of the deposit rate after each decision, which draws itself
+while hikes and cuts appear (it replaced the Three.js stage). Four headline
+numbers count up below it. Six chapters follow, one scene per deck slide: on
+desktop the text sits beside its visual and the shorter column stays in view;
+chapter 2 is a scrollytelling block in which the 155 meeting dots regroup by
+decision and then become the rate chart. A sticky chapter bar shows progress.
+Motion only shows a change in the data, runs once, uses transform and opacity,
+and is off under reduced motion. Pill tabs, 14px panels and a theme switch that
+grows from the toggle (View Transitions) come from `src/refresh.css`.
 
 Wording comparison has Full text, Changes only and Side by side modes.
 Changed paragraphs retain their surrounding wording. Both document dates link
