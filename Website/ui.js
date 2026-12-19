@@ -30,7 +30,7 @@
       ?['Series','n','Mean'+unit,'Median'+unit,'SD'+unit,'Min'+unit,'Low whisker (1.5×IQR)'+unit,'Q1'+unit,'Q3'+unit,'High whisker (1.5×IQR)'+unit,'Max'+unit]
       :['Series','n','Mean'+unit,'Median'+unit,'SD'+unit,'Min'+unit,'Q1'+unit,'Q3'+unit,'Max'+unit];
     const keys=hasWhiskers?['mean','median','sd','min','whiskerLow','q1','q3','whiskerHigh','max']:['mean','median','sd','min','q1','q3','max'];
-    return simpleTable(headers,groups.map(g=>[esc(g.label),fmt(g.stats.n,0),...keys.map(k=>fmt(g.stats[k],digits))]),caption,true);
+    return '<details class="stats-fold"><summary>Summary statistics</summary>'+simpleTable(headers,groups.map(g=>[esc(g.label),fmt(g.stats.n,0),...keys.map(k=>fmt(g.stats[k],digits))]),caption,true)+'</details>';
   }
   window.CBEUI={esc,icon,fmt,signed,pct,date,period,scope,empty,decision,status,actions,forecastLegend,simpleTable,renderTable:simpleTable,statsRows,statsTable};
 })();
