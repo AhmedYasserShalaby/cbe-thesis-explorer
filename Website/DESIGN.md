@@ -17,9 +17,12 @@ for offline use. No grain, gradients, glow, glass blur or colored shadows. One
 The navigation is a solid bar with a hairline under it. Inner pages open with a
 serif title and a one-sentence description.
 
-The Story page (18 Dec 2026 redesign) opens on a cover: the serif question
-beside a 2D line of the deposit rate after each decision, which draws itself
-while hikes and cuts appear (it replaced the Three.js stage). Four headline
+The Story page (18 Dec 2026 redesign) opens on a cover: the serif question,
+answer and two actions are centred over a full-width 2D line of the deposit
+rate after each decision, which draws itself behind them while hikes and cuts
+appear (it replaced the Three.js stage). A soft paper-coloured glow behind the
+text keeps it readable where the line passes; the line is drawn to its measured
+box, so markers keep their shape at any size. Four headline
 numbers count up below it. Six chapters follow, one scene per deck slide: on
 desktop the text sits beside its visual and the shorter column stays in view;
 chapter 2 is a scrollytelling block in which the 155 meeting dots regroup by
